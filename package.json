@@ -1,0 +1,301 @@
+{
+  "name": "msa-viewer",
+  "displayName": "MSA Viewer",
+  "description": "View multiple sequence alignments (FASTA, Stockholm, Clustal, PHYLIP) with AlignmentViewer 2.0",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "multiple sequence alignment",
+    "MSA",
+    "FASTA",
+    "Stockholm",
+    "Clustal",
+    "PHYLIP",
+    "bioinformatics",
+    "sequence logo"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "msaViewer.alignment",
+        "displayName": "MSA Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.fasta"
+          },
+          {
+            "filenamePattern": "*.fa"
+          },
+          {
+            "filenamePattern": "*.fas"
+          },
+          {
+            "filenamePattern": "*.fna"
+          },
+          {
+            "filenamePattern": "*.faa"
+          },
+          {
+            "filenamePattern": "*.ffn"
+          },
+          {
+            "filenamePattern": "*.afa"
+          },
+          {
+            "filenamePattern": "*.afasta"
+          },
+          {
+            "filenamePattern": "*.mfa"
+          },
+          {
+            "filenamePattern": "*.a2m"
+          },
+          {
+            "filenamePattern": "*.sto"
+          },
+          {
+            "filenamePattern": "*.stk"
+          },
+          {
+            "filenamePattern": "*.sth"
+          },
+          {
+            "filenamePattern": "*.stockholm"
+          },
+          {
+            "filenamePattern": "*.aln"
+          },
+          {
+            "filenamePattern": "*.clw"
+          },
+          {
+            "filenamePattern": "*.clustal"
+          },
+          {
+            "filenamePattern": "*.phy"
+          },
+          {
+            "filenamePattern": "*.phylip"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "msaViewer.open",
+        "title": "Open in MSA Viewer",
+        "category": "MSA Viewer",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "msaViewer.preview",
+        "title": "Preview Alignment to the Side",
+        "category": "MSA Viewer",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "msaViewer.openAsText",
+        "title": "Reopen as Text",
+        "category": "MSA Viewer",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "msaViewer.open",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(fasta|fa|fas|fna|faa|ffn|afa|afasta|mfa|a2m|sto|stk|sth|stockholm|aln|clw|clustal|phy|phylip)$/i",
+          "group": "navigation@20"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "msaViewer.preview",
+          "when": "!activeCustomEditorId && resourceExtname =~ /^\\.(fasta|fa|fas|fna|faa|ffn|afa|afasta|mfa|a2m|sto|stk|sth|stockholm|aln|clw|clustal|phy|phylip)$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "msaViewer.openAsText",
+          "when": "activeCustomEditorId == 'msaViewer.alignment'",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "msaViewer.open",
+          "when": "resourceExtname =~ /^\\.(fasta|fa|fas|fna|faa|ffn|afa|afasta|mfa|a2m|sto|stk|sth|stockholm|aln|clw|clustal|phy|phylip)$/i"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "msaViewer.openAsText",
+          "when": "activeCustomEditorId == 'msaViewer.alignment'"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MSA Viewer",
+      "properties": {
+        "msaViewer.zoomLevel": {
+          "type": "number",
+          "default": 12,
+          "minimum": 6,
+          "maximum": 20,
+          "description": "Initial residue font size (6-20)."
+        },
+        "msaViewer.aminoAcidColorScheme": {
+          "type": "string",
+          "default": "Default",
+          "enum": [
+            "Default",
+            "Buried",
+            "Cinema",
+            "Clustal",
+            "Helix",
+            "Hydrophobicity",
+            "Lesk",
+            "MAE",
+            "Strand",
+            "Taylor",
+            "Turn",
+            "Zappo"
+          ],
+          "enumDescriptions": [
+            "Default",
+            "Buried index",
+            "Cinema",
+            "Clustal",
+            "Helix propensity",
+            "Hydrophobicity",
+            "Lesk",
+            "MAE",
+            "Strand propensity",
+            "Taylor",
+            "Turn propensity",
+            "Zappo"
+          ],
+          "description": "Color scheme for amino acid alignments."
+        },
+        "msaViewer.nucleotideColorScheme": {
+          "type": "string",
+          "default": "Default",
+          "enum": [
+            "Default",
+            "Nucleotide",
+            "Purine"
+          ],
+          "enumDescriptions": [
+            "Default",
+            "Nucleotide",
+            "Purine/pyrimidine"
+          ],
+          "description": "Color scheme for nucleotide alignments."
+        },
+        "msaViewer.residueColoring": {
+          "type": "string",
+          "default": "light",
+          "enum": [
+            "light",
+            "dark",
+            "lettersonly"
+          ],
+          "enumDescriptions": [
+            "Pale background, colored letters",
+            "Saturated background",
+            "Colored letters, no background"
+          ],
+          "description": "How residues are colored."
+        },
+        "msaViewer.showLogo": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the sequence logo."
+        },
+        "msaViewer.showMinimap": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the zoomed-out minimap of the whole alignment."
+        },
+        "msaViewer.showAnnotations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the sequence names / annotations column."
+        },
+        "msaViewer.barplots": {
+          "type": "array",
+          "default": [
+            "conservation",
+            "gaps"
+          ],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "entropy",
+              "conservation",
+              "kullback-leibler-divergence",
+              "gaps"
+            ]
+          },
+          "description": "Per-column bar plots shown above the alignment."
+        },
+        "msaViewer.removeDuplicateSequences": {
+          "type": "boolean",
+          "default": false,
+          "description": "Collapse identical sequences when loading (the AlignmentViewer 2.0 website does this by default)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit && tsc --noEmit -p webview/tsconfig.json",
+    "lint": "eslint src webview",
+    "test": "vscode-test",
+    "test:unit": "npm run compile-tests && mocha --ui tdd out/test/formats.test.js"
+  },
+  "dependencies": {
+    "alignment-viewer-2": "2.0.0-beta-23",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "sass": "1.69.7",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

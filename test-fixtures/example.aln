@@ -1,0 +1,12 @@
+CLUSTAL O(1.2.4) multiple sequence alignment
+
+
+Dmel      ATGACTAACACGGATCTGAAAGCCTTGGAA	30
+Dyak      ATGACCAACACGGATCTGAAAGCCCTTGAG	30
+Dana      ATGACTAATACGGATTTAAAGGTCCTGGAG	30
+          *****.**.******.*.**.*.*.**.*.
+
+Dmel      CTTATGTTCCAGCGACCCCT	50
+Dyak      CTTCTGTTCCAGCGACCTCT	50
+Dana      CTATTGTTCCAGCGTCCCCT	50
+          **. ********** **.**
