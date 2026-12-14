@@ -4,6 +4,23 @@ View multiple sequence alignments inside VS Code with
 [AlignmentViewer 2.0](https://github.com/sanderlab/AlignmentViewer2.0)
 (Gauthier, Su, Diamantoukos & Sander; MIT license).
 
+## Install
+
+1. Download `msa-viewer-<version>.vsix` from the [latest release](https://github.com/cbergman/msa-viewer/releases/latest).
+2. In VS Code, open the Command Palette and run **Extensions: Install from VSIX…**, then pick the file.
+
+   Or from a terminal:
+
+   ```sh
+   code --install-extension msa-viewer-0.1.0.vsix
+   # code-server:
+   code-server --install-extension msa-viewer-0.1.0.vsix
+   ```
+
+3. Reload the window if the extension does not appear (Command Palette → **Developer: Reload Window**).
+
+To build the package yourself instead, see [Development](#development).
+
 ## Features
 
 - **Custom editor** for alignment files: right-click a file → *Open in MSA Viewer*,
